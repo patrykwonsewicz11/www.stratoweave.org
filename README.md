@@ -89,3 +89,13 @@ gitignored `static/demo/` directory:
 ./scripts/update-webui-demo.sh
 zola serve
 ```
+
+The *Data Center* use case links to an interactive demo of the
+[DORSI](https://github.com/stratoweave/dorsi) webui, served from `/demo/dorsi/`.
+CI builds it the same way from the `stable` branch of dorsi. To preview it,
+clone dorsi next to this repository (or set `DORSI_DIR`) and run:
+
+``` sh
+./scripts/update-dorsi-demo.sh
+zola serve
+```

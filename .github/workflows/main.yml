@@ -44,6 +44,18 @@ jobs:
         uses: oven-sh/setup-bun@v2
       - name: 'Build webui demo into static/'
         run: SORESPO_DIR="$GITHUB_WORKSPACE/sorespo-src" ./scripts/update-webui-demo.sh
+      # The DORSI webui demo (served at /demo/dorsi/, linked from the Data
+      # Center use case) is built the same way from the dorsi repo. `stable`
+      # is the newest dorsi commit that passed its CI; only webui/ is needed.
+      - name: 'Checkout dorsi (DORSI webui demo source)'
+        uses: actions/checkout@v7
+        with:
+          repository: stratoweave/dorsi
+          ref: stable
+          path: dorsi-src
+          sparse-checkout: webui
+      - name: 'Build DORSI webui demo into static/'
+        run: DORSI_DIR="$GITHUB_WORKSPACE/dorsi-src" ./scripts/update-dorsi-demo.sh
       - name: 'Build and deploy'
         uses: shalzz/zola-deploy-action@v0.23.1
         env:

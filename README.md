@@ -74,19 +74,23 @@ playback and returns focus to the card. Without JavaScript, cards link directly
 to YouTube and all recordings remain visible. Run `zola build` and check filtering,
 player opening and closing, and desktop and mobile layouts.
 
-## Web UI demo
+## Web UI demos
 
-The tutorial *Exploring the SORESPO Web UI* embeds an interactive demo of the
+Each reference implementation has an interactive demo of its webui under
+`/demo/<name>/`. The demo builds are **not** committed: CI builds them from
+their repositories on every deploy (see `.github/workflows/main.yml`).
+
+The tutorial *Exploring the SORESPO Web UI* embeds the demo of the
 [sorespo](https://github.com/stratoweave/sorespo) webui, served from
-`/demo/webui/`. The demo build is **not** committed: CI builds it from the
-sorespo repository on every deploy (see `.github/workflows/main.yml`).
+`/demo/sorespo/`. It used to be served from `/demo/webui/`, which now sends
+old links on to the new place.
 
 To preview it locally, clone sorespo next to this repository (or set
 `SORESPO_DIR`), install [bun](https://bun.sh/), and stage the build into the
 gitignored `static/demo/` directory:
 
 ``` sh
-./scripts/update-webui-demo.sh
+./scripts/update-sorespo-demo.sh
 zola serve
 ```
 
